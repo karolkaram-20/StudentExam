@@ -1,0 +1,51 @@
+﻿# Visual Studio
+.vs/
+.vscode/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# Build outputs
+bin/
+obj/
+out/
+
+# Rider / IntelliJ
+.idea/
+*.sln.iml
+
+# NuGet
+packages/
+*.nupkg
+.nuget/
+
+# Resharper
+_ReSharper*/
+*.DotSettings.user
+
+# DotCover
+*.dotCover
+
+# Rider caches
+.idea/
+
+# Files that may contain secrets or local settings
+*.userprefs
+*.local
+
+# Logs and databases
+*.log
+*.sqlite
+*.db
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# VS index/cache files (explicit)
+*.vsidx
+
+# Misc
+*.vsix
+*.cache
