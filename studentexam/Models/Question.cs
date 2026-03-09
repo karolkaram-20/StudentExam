@@ -1,62 +1,45 @@
-﻿using StudentExam.Models;
-using System;
+﻿using System;
 using System.Collections.Generic;
+using System.Linq;
 
 namespace StudentExam.Models
 {
-    public abstract class Question : ICloneable, IComparable<Question>
+    public abstract class Question : ICloneable
     {
-        public Guid Id { get; private set; }
-        public string Header { get; set; }
-        public string Body { get; set; }
+        public Guid Id { get; } = Guid.NewGuid();
+        public string Body { get; set; } = string.Empty;
         public int Marks { get; set; }
-        public AnswerList Answers { get; set; }
+        public string Header { get; set; } = string.Empty;
+        public AnswerList Answers { get; set; } = new AnswerList();
 
-        protected Question(string body, int marks, string header) : this()
+        protected Question(string body, int marks, string header)
         {
             Body = body;
             Marks = marks;
             Header = header;
-            Answers = new AnswerList();
-        }
-
-        protected Question() // base chaining constructor
-        {
-            Id = Guid.NewGuid();
         }
 
         public abstract void Display();
 
-        public virtual object Clone()
-        {
-            // deep clone
-            var cloned = (Question)MemberwiseClone();
-            cloned.Answers = (AnswerList)Answers.Clone();
-            cloned.Id = Guid.NewGuid();
-            return cloned;
-        }
+        // New: Check if user input (option numbers) is correct
+        public abstract bool IsUserAnswerCorrect(string userInput);
 
-        public int CompareTo(Question other)
+        // New: Get awarded marks (full if correct, 0 otherwise)
+        public int GetAwardedMarks(string userInput)
         {
-            if (other == null) return 1;
-            return Marks.CompareTo(other.Marks);
+            return IsUserAnswerCorrect(userInput) ? Marks : 0;
         }
 
         public override string ToString()
         {
-            return $"[{Id}] {Header} - {Body} ({Marks} marks)";
+            return $"{Header}\n{Body}\n{string.Join("\n", Answers.Select((a, i) => $"{i + 1}) {a.Text}"))}";
         }
 
-        public override bool Equals(object obj)
+        public virtual object Clone()
         {
-            if (obj is Question q)
-                return Id.Equals(q.Id);
-            return false;
-        }
-
-        public override int GetHashCode()
-        {
-            return Id.GetHashCode();
+            var cloned = (Question)MemberwiseClone();
+            cloned.Answers = (AnswerList)Answers.Clone();
+            return cloned;
         }
     }
 }

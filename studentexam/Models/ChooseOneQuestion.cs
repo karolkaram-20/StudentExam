@@ -1,5 +1,4 @@
-﻿using StudentExam.Models;
-using System;
+﻿using System;
 
 namespace StudentExam.Models
 {
@@ -10,9 +9,8 @@ namespace StudentExam.Models
         {
             if (answers == null) throw new ArgumentNullException(nameof(answers));
             Answers = answers;
-            // ensure exactly one correct
-            int correctCount = 0;
-            foreach (var a in answers) if (a.IsCorrect) correctCount++;
+            // Ensure exactly one correct
+            int correctCount = Answers.Count(a => a.IsCorrect);
             if (correctCount != 1)
                 throw new ArgumentException("ChooseOneQuestion must have exactly one correct answer.");
         }
@@ -27,10 +25,18 @@ namespace StudentExam.Models
             }
         }
 
+        public override bool IsUserAnswerCorrect(string userInput)
+        {
+            if (int.TryParse(userInput.Trim(), out int index) && index > 0 && index <= Answers.Count)
+            {
+                return Answers[index - 1].IsCorrect;
+            }
+            return false; // Invalid input
+        }
+
         public override object Clone()
         {
-            var cloned = (ChooseOneQuestion)base.Clone();
-            return cloned;
+            return (ChooseOneQuestion)base.Clone();
         }
     }
 }

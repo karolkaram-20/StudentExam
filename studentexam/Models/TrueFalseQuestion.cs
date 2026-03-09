@@ -1,5 +1,4 @@
-﻿using StudentExam.Models;
-using System;
+﻿using System;
 
 namespace StudentExam.Models
 {
@@ -11,7 +10,6 @@ namespace StudentExam.Models
             : base(body, marks, header)
         {
             CorrectAnswer = correctAnswer;
-            // populate answers representation
             Answers.Add(new Answer("True", correctAnswer));
             Answers.Add(new Answer("False", !correctAnswer));
         }
@@ -21,6 +19,15 @@ namespace StudentExam.Models
             Console.WriteLine(Body);
             Console.WriteLine("1) True");
             Console.WriteLine("2) False");
+        }
+
+        public override bool IsUserAnswerCorrect(string userInput)
+        {
+            if (int.TryParse(userInput.Trim(), out int index) && index == 1 || index == 2)
+            {
+                return Answers[index - 1].IsCorrect;
+            }
+            return false; // Invalid input
         }
 
         public override object Clone()
